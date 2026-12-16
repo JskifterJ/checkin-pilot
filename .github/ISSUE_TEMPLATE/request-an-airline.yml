@@ -1,0 +1,43 @@
+name: Request an airline
+description: Ask for a check-in playbook (and schedule rules) for an airline that is not supported yet.
+title: "Airline: <name> (<IATA code>)"
+labels: ["airline-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please use **public information only** (the airline's help pages) and
+        **do not paste real booking references, names, e-mails or boarding passes**.
+  - type: input
+    id: airline
+    attributes:
+      label: Airline and IATA code
+      placeholder: "e.g. Transavia (HV)"
+    validations:
+      required: true
+  - type: input
+    id: window
+    attributes:
+      label: When does online check-in open and close?
+      placeholder: "e.g. opens 30h before, closes 2h before"
+  - type: input
+    id: source
+    attributes:
+      label: Source for those times (link to the airline's help page)
+  - type: dropdown
+    id: native
+    attributes:
+      label: Does the airline already offer automatic check-in itself?
+      options: ["No", "Yes, free", "Yes, paid", "Don't know"]
+  - type: textarea
+    id: flow
+    attributes:
+      label: What does the web check-in flow look like? (optional)
+      description: Steps, field names, where the boarding pass is downloaded, captchas or document checks you have seen. Redact anything personal.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I did not include any real booking or personal data.
+          required: true
