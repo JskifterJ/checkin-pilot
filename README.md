@@ -13,9 +13,14 @@ boarding pass it downloads into an Apple Wallet pass.
 No account, no cloud, no scraping service: **your** agent, on **your** booking,
 with **your** login.
 
-> Status: early (v0.1). The scheduling, e-mail parsing, barcode reading and
-> Wallet pass code is tested. The airline playbooks have **not yet been
-> verified on a live check-in** (see [Supported airlines](#supported-airlines)).
+> Status: early (v0.1). Scheduling, e-mail parsing, barcode reading and Wallet
+> passes are tested (100 tests). **easyJet was run end to end on a real booking
+> on 2026-12-16**: French confirmation e-mail → schedule → booking lookup on
+> easyjet.com without a password → boarding-pass PDF → Wallet pass. The
+> check-in click itself has not been seen live yet (that booking was already
+> checked in). Other playbooks are unverified; see [Supported airlines](#supported-airlines).
+>
+> 🎬 62-second demo: [marketing/video/demo.mp4](marketing/video/demo.mp4)
 
 ## 60-second quickstart
 
@@ -139,7 +144,7 @@ describes the loop and a scheduled-run recipe (`tick --agent` launches
 
 | Airline | Online check-in opens | Closes | How | Playbook status |
 |---|---|---|---|---|
-| easyJet (U2/DS/EC) | 30 days before | 2 h | agent | written from public info, **not verified live** |
+| easyJet (U2/DS/EC) | 30 days before | 2 h | agent | **partly verified 2026-12-16**: booking lookup + boarding pass on a real booking; check-in click not yet seen |
 | Wizz Air (W6) | 24 h (30 days with paid seat) | 3 h | agent | written from public info, **not verified live** |
 | Ryanair (FR) | 24 h (60 days with paid seat) | 2 h | agent, **at your own risk** (terms restrict automated access; read the playbook) | written from public info, **not verified live** |
 | Vueling (VY) | depends on fare; scheduled at 24 h | ~50 min | agent | written from public info, **not verified live** |
