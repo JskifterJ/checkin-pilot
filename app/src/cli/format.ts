@@ -48,8 +48,10 @@ export function stateLabel(state: JobState, c: Colors): string {
 }
 
 export function jobLine(j: JobView, now: Date, c: Colors): string {
-  const when =
-    j.window === "notYetOpen"
+  const active = j.state === "scheduled" || j.state === "due" || j.state === "needsUser" || j.state === "native";
+  const when = !active
+    ? ""
+    : j.window === "notYetOpen"
       ? `opens ${relative(Date.parse(j.opensAtUtc), now.getTime())}`
       : j.window === "open"
         ? `closes ${relative(Date.parse(j.closesAtUtc), now.getTime())}`

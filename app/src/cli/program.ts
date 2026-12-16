@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { Command, CommanderError, Option } from "commander";
-import { CheckinPilot, UserError, type JobView } from "../core/service";
+import { CheckinPilot, UserError, displayNameFromBcbp, type JobView } from "../core/service";
 import { listPlaybooks } from "../core/playbooks";
 import { looksLikeBcbp } from "../barcode/decode";
 import { decodeBcbp } from "../wallet/bcbp";
@@ -186,7 +186,7 @@ export async function runCli(argv: string[], io: CliIO): Promise<number> {
       for (const r of results)
         for (const bp of r.added) {
           const leg = decodeBcbp(bp.bcbp).legs[0]!;
-          ok(`Boarding pass for ${c.bold(bp.passengerName)}  seat ${c.bold(bp.seat || "-")}  ${c.dim(`${leg.carrier} ${leg.flightNumber} ${leg.from}-${leg.to}, ${bp.barcodeFormat ?? bp.source}`)}`);
+          ok(`Boarding pass for ${c.bold(displayNameFromBcbp(bp.passengerName))}  seat ${c.bold(bp.seat || "-")}  ${c.dim(`${leg.carrier} ${leg.flightNumber} ${leg.from}-${leg.to}, ${bp.barcodeFormat ?? bp.source}`)}`);
         }
       for (const w of results.flatMap((r) => r.warnings)) warn(w);
       ok(`${c.bold(last.job.id)} is ${c.green("checked in")}. Next: ${c.bold(`checkin-pilot wallet ${last.job.id}`)}`);

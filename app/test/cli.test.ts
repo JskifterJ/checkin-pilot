@@ -38,7 +38,7 @@ describe("checkin-pilot CLI", () => {
     writeFileSync(png, await barcodePng(SAMPLE_BCBP));
     const done = await cli(["done", "tst4qz7-1", "--pass", png], openEnv);
     expect(done.code).toBe(0);
-    expect(done.stdout).toContain("Boarding pass for TESTPERSON/ALEX MR  seat 12A");
+    expect(done.stdout).toContain("Boarding pass for Alex Testperson  seat 12A");
     expect(done.stdout).toContain("tst4qz7-1 is checked in");
 
     const wallet = await cli(["wallet", "tst4qz7-1"], openEnv);
@@ -80,7 +80,7 @@ describe("checkin-pilot CLI", () => {
     expect(json[0].added[0]).toMatchObject({ source: "pdf", seat: "12A", barcodeFormat: "PDF417" });
     const second = SAMPLE_BCBP.replace("TESTPERSON/ALEX MR  ", "EXAMPLE/SAM MS      ");
     const r = await cli(["done", "tst4qz7-1", "--pass", second], openEnv);
-    expect(r.stdout).toContain("EXAMPLE/SAM MS");
+    expect(r.stdout).toContain("Sam Example");
     expect(JSON.parse((await cli(["--json", "list"], openEnv)).stdout).bookings[0].jobs[0].boardingPasses).toHaveLength(2);
   });
 
