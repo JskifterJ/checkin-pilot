@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline check-in times &amp; airport fees 2026 (Europe) — free calculator | Checkin Pilot</title>
+<meta name="description" content="When does online check-in open and close on Ryanair, easyJet, Wizz Air, SWISS, Lufthansa and 9 more European airlines, and what does the airport desk cost? Free calculator with calendar reminder.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="canonical" href="https://checkin-pilot.vercel.app/check-in-times/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Checkin Pilot">
+<meta property="og:title" content="Airline check-in times &amp; airport fees 2026 (Europe)">
+<meta property="og:description" content="Pick your airline, enter your departure time, and see exactly when online check-in opens and closes and what the airport desk costs. Free, with a calendar reminder.">
+<meta property="og:url" content="https://checkin-pilot.vercel.app/check-in-times/">
+<meta property="og:image" content="https://checkin-pilot.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Airline check-in times &amp; airport fees 2026 (Europe)">
+<meta name="twitter:description" content="When online check-in opens and closes on 14 European airlines, and what the airport desk costs. Free calculator with a calendar reminder.">
+<meta name="twitter:image" content="https://checkin-pilot.vercel.app/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/check-in-times/tool.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Ryanair charge €55 to check in at the airport?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ryanair charges €/£55 per passenger, per flight, if you have not checked in online more than 2 hours before departure (€30 on flights from Spain, €40 from Austria). Ryanair's position is that a reminder e-mail is sent 24 hours before the flight. In Austria, the Supreme Court held the €55 check-in fee unlawful in a ruling published in June 2026; the consumer group VKI says Austrian customers can reclaim fees. Whether Ryanair has changed its practice outside Austria is not confirmed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I miss online check-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the airline. On the full-service airlines we checked (SWISS, Lufthansa, Austrian, Brussels Airlines, Edelweiss, KLM, Air France, British Airways, SAS and TAP), checking in at the airport is free. Ryanair charges €/£55 per passenger. Wizz Air charges roughly €30–50 at the desk; sources vary. For easyJet, sources conflict on whether the desk is free. We have not checked the fee for Eurowings or Vueling. The desk has its own deadline too: Ryanair's officially closes 40 minutes before departure, TAP's 45 minutes (60 for intercontinental flights) at Lisbon and Porto, and an easyJet Switzerland booking we saw on 2026-12-16 showed 50 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do screenshots of boarding passes work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For Ryanair, which has issued digital-only boarding passes since 12 November 2025: its help centre says screenshots are acceptable at most airports, so not at all of them. Morocco is an exception, where a paper pass is issued free of charge. Portugal's aviation regulator ANAC has pushed back on passengers being refused. We have not checked screenshot rules for the other airlines on this page."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" aria-label="Checkin Pilot, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.6 4.6L23.5 11" fill="none" stroke="#F3EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Checkin Pilot</span>
+    </a>
+    <a class="btn btn--small btn--ghost" href="/">What is Checkin Pilot?</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="tool-hero">
+  <div class="wrap">
+    <p class="tag"><span class="tag__dot" aria-hidden="true"></span>Free tool · Last checked 2026-12</p>
+    <h1>Airline check-in times &amp; airport fees <em>2026</em> (Europe)</h1>
+    <p class="lede">Pick your airline and enter your departure time. You’ll see exactly when online check-in opens and closes, what checking in at the airport costs, and whether the airline will check you in by itself. Then add a reminder to your calendar.</p>
+    <p class="disclaimer">Not affiliated with any airline. Rules change; check your airline before you fly.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section--tool" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap">
+    <h2 id="calc-h" class="kicker">01 — Check-in window calculator</h2>
+    <div class="calc">
+      <div class="ticket">
+        <form id="calc" novalidate>
+          <p class="ticket__head"><span>YOUR FLIGHT</span><span>LOCAL TIME</span></p>
+          <div class="field">
+            <label for="airline">Airline</label>
+            <select id="airline" name="airline">
+              <option value="">Choose an airline…</option>
+            </select>
+          </div>
+          <div class="field" id="fare-field" hidden>
+            <label for="fare">Fare or seat</label>
+            <select id="fare" name="fare"></select>
+          </div>
+          <div class="field">
+            <label for="departure">Departure date and time</label>
+            <input id="departure" name="departure" type="datetime-local" aria-describedby="dep-hint">
+            <p class="hint" id="dep-hint">Enter the time printed on your booking: local time at the departure airport. Results are in that same local time. The countdown uses your device’s clock, so it is exact when you are in the departure airport’s time zone.</p>
+          </div>
+          <noscript><p class="hint">The calculator needs JavaScript. The full table below works without it.</p></noscript>
+        </form>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="section section--tint" id="airlines" aria-labelledby="tbl-h">
+  <div class="wrap">
+    <p class="kicker">02 — All airlines</p>
+    <h2 id="tbl-h">Check-in windows and airport fees, airline by airline.</h2>
+    <p class="sub">Times are counted back from scheduled departure. Where we could not confirm something, or sources disagree, the table says so instead of guessing.</p>
+    <table class="rates">
+      <caption>Last checked 2026-12. Every row links to its sources. “Not in our data” means we did not find or verify it, not that there is no deadline.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Airline</th>
+          <th scope="col">Checks you in itself?</th>
+          <th scope="col">Online check-in opens</th>
+          <th scope="col">Online check-in closes</th>
+          <th scope="col">Airport check-in fee</th>
+          <th scope="col">Sources</th>
+        </tr>
+      </thead>
+      <tbody>
+<!-- rows:start (mirrors AIRLINES in tool.js) -->
+        <tr id="swiss">
+          <th scope="row">SWISS</th>
+          <td data-label="Checks you in itself?"><span class="flag flag--yes">Yes, free</span>SWISS checks you in itself and e-mails the boarding pass. Not available from Dubrovnik, Nis, Pula, Split, Tirana or Toulon. If data is missing, you are notified about 16–20h before departure. <a href="https://www.swiss.com/ch/en/fly/check-in/online-check-in" rel="noopener">Turn on SWISS’s free automatic check-in</a></td>
+          <td data-label="Online check-in opens">23h before departure</td>
+          <td data-label="Online check-in closes">Not in our data (desk times vary by airport)</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.swiss.com/ch/en/fly/check-in/online-check-in" rel="noopener">SWISS</a>, <a href="https://www.swiss.com/ch/en/fly/check-in/previous-day-check-in" rel="noopener">SWISS previous-day check-in</a></td>
+        </tr>
+        <tr id="lufthansa">
+          <th scope="row">Lufthansa</th>
+          <td data-label="Checks you in itself?"><span class="flag flag--yes">Yes, free</span>On Schengen flights only. Register via the link in your booking confirmation (automatic for some profiles). The pass arrives by SMS or e-mail about 23h before departure. <a href="https://www.lufthansa.com/ch/en/automatic-check-in" rel="noopener">Turn on Lufthansa’s free automatic check-in (Schengen)</a><br>Also applies to Lufthansa-booked flights of the group.</td>
+          <td data-label="Online check-in opens">23h before departure</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.lufthansa.com/ch/en/automatic-check-in" rel="noopener">Lufthansa</a></td>
+        </tr>
+        <tr id="austrian">
+          <th scope="row">Austrian</th>
+          <td data-label="Checks you in itself?"><span class="flag">Not confirmed</span>Automation exists at Lufthansa Group level, but we could not confirm it for Austrian.</td>
+          <td data-label="Online check-in opens">47h before departure</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.austrian.com/al/en/faq-check-in" rel="noopener">Austrian FAQ</a>, <a href="https://business.lufthansagroup.com/ch/en/program/experts/at-the-airport/check-in" rel="noopener">Lufthansa Group</a></td>
+        </tr>
+        <tr id="brussels">
+          <th scope="row">Brussels Airlines</th>
+          <td data-label="Checks you in itself?"><span class="flag">Not confirmed</span></td>
+          <td data-label="Online check-in opens">24h before departure</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://business.lufthansagroup.com/ch/en/program/experts/at-the-airport/check-in" rel="noopener">Lufthansa Group</a></td>
+        </tr>
+        <tr id="eurowings">
+          <th scope="row">Eurowings</th>
+          <td data-label="Checks you in itself?"><span class="flag">Not confirmed</span></td>
+          <td data-label="Online check-in opens">72h before departure</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Not checked</td>
+          <td class="src" data-label="Sources"><a href="https://business.lufthansagroup.com/ch/en/program/experts/at-the-airport/check-in" rel="noopener">Lufthansa Group</a></td>
+        </tr>
+        <tr id="edelweiss">
+          <th scope="row">Edelweiss</th>
+          <td data-label="Checks you in itself?"><span class="flag">None found</span>LX-numbered flights use SWISS check-in, which is automatic.</td>
+          <td data-label="Online check-in opens">23h before departure (the Lufthansa Group page says 30h)</td>
+          <td data-label="Online check-in closes">1h before departure</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.flyedelweiss.com/fr/en/fly/at-the-airport/check-in/online-check-in.html" rel="noopener">Edelweiss</a>, <a href="https://business.lufthansagroup.com/ch/en/program/experts/at-the-airport/check-in" rel="noopener">Lufthansa Group</a></td>
+        </tr>
+        <tr id="klm-airfrance">
+          <th scope="row">KLM / Air France</th>
+          <td data-label="Checks you in itself?"><span class="flag">No</span>The boarding pass is delivered automatically, but only once you have checked in yourself.</td>
+          <td data-label="Online check-in opens">30h before departure (24h for US flights)</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.klm.com/information/airport/check-in-times" rel="noopener">KLM</a>, <a href="https://wwws.airfrance.fr/en/information/aeroport/enregistrement" rel="noopener">Air France</a></td>
+        </tr>
+        <tr id="ba">
+          <th scope="row">British Airways</th>
+          <td data-label="Checks you in itself?"><span class="flag">None found</span></td>
+          <td data-label="Online check-in opens">24h before departure</td>
+          <td data-label="Online check-in closes">Not in our data</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.britishairways.com/content/information/checking-in-and-boarding/checking-in" rel="noopener">British Airways</a></td>
+        </tr>
+        <tr id="sas">
+          <th scope="row">SAS</th>
+          <td data-label="Checks you in itself?"><span class="flag">None found</span></td>
+          <td data-label="Online check-in opens">30h before departure</td>
+          <td data-label="Online check-in closes">1h before departure</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.flysas.com/ie-en/travel-info/check-in-boarding" rel="noopener">SAS</a></td>
+        </tr>
+        <tr id="tap">
+          <th scope="row">TAP Air Portugal</th>
+          <td data-label="Checks you in itself?"><span class="flag">None found</span></td>
+          <td data-label="Online check-in opens">36h before departure (24h for USA flights)</td>
+          <td data-label="Online check-in closes">Online closing time not in our data<br>Desks close 45 min before departure (60 min for intercontinental flights) at Lisbon and Porto.</td>
+          <td data-label="Airport check-in fee">Free</td>
+          <td class="src" data-label="Sources"><a href="https://www.flytap.com/en-pt/check-in" rel="noopener">TAP</a>, <a href="https://airadvisor.com/en/airline-check-in/tap-air-portugal" rel="noopener">Airadvisor</a></td>
+        </tr>
+        <tr id="vueling">
+          <th scope="row">Vueling</th>
+          <td data-label="Checks you in itself?"><span class="flag">None found</span></td>
+          <td data-label="Online check-in opens">Depends on fare. Basic / “Fly Light”: 24h (15 days with a paid seat). Fly / Fly Grande: right after booking. Club: 7 days.</td>
+          <td data-label="Online check-in closes">50 min before departure (official, with exceptions)</td>
+          <td data-label="Airport check-in fee">Not checked</td>
+          <td class="src" data-label="Sources"><a href="https://www.vueling.com/en/blog-professionals/vueling-agencies/online-check-in/" rel="noopener">Vueling Professionals</a></td>
+        </tr>
+        <tr id="easyjet">
+          <th scope="row">easyJet</th>
+          <td data-label="Checks you in itself?"><span class="flag">No</span>Some online travel agents offer it for bookings made through them.</td>
+          <td data-label="Online check-in opens">30 days before departure</td>
+          <td data-label="Online check-in closes">2h before departure<br>Bag drop / check-in desk closes 50 min before departure — as shown on an easyJet Switzerland booking we saw on 2026-12-16.</td>
+          <td data-label="Airport check-in fee"><span class="flag flag--warn">Sources conflict</span>The Points Guy says check-in at the desk is free. A 2022 Consumer Council chart lists £55, with a free option if you can’t check in online.</td>
+          <td class="src" data-label="Sources"><a href="https://www.easyjet.com/en/help/preparing-to-fly/online-checkin" rel="noopener">easyJet</a>, <a href="https://thepointsguy.com/airline/everything-you-need-to-know-about-flying-easyjet" rel="noopener">The Points Guy</a>, <a href="https://www.consumercouncil.org.uk/sites/default/files/2022-04/Airline_Additiona_Charges_2022.pdf" rel="noopener">Consumer Council 2022 (PDF)</a></td>
+        </tr>
+        <tr id="ryanair">
+          <th scope="row">Ryanair</th>
+          <td data-label="Checks you in itself?"><span class="flag">No</span>You check in yourself.</td>
+          <td data-label="Online check-in opens">24h before departure with a random seat. 60 days with a paid seat.</td>
+          <td data-label="Online check-in closes">2h before departure<br>Desk officially closes 40 min before departure. One low-quality source claims 60 min from Nov 2026; that is unverified.</td>
+          <td data-label="Airport check-in fee">€/£55 per passenger, per flight (€30 from Spain, €40 from Austria)<br>Austria: the Supreme Court (ruling published June 2026) held the €55 check-in fee unlawful. Whether Ryanair has changed its practice outside Austria is not confirmed. <a href="https://vki.at/system/files/2026-06/2026-06-29_PA_Ryanair.pdf" rel="noopener">VKI (PDF)</a></td>
+          <td class="src" data-label="Sources"><a href="https://www.ryanair.com/content/ryanair/ie/en/useful-info/help-centre/fees.tab-content.html" rel="noopener">Ryanair fees</a>, <a href="https://help.ryanair.com/hc/en-me/articles/12888949622417-When-can-I-check-in" rel="noopener">Ryanair: when can I check in</a></td>
+        </tr>
+        <tr id="wizz">
+          <th scope="row">Wizz Air</th>
+          <td data-label="Checks you in itself?"><span class="flag flag--warn">Paid add-on</span>(“Auto Check-in”, from about €1.50 per passenger per flight; included in WIZZ Plus). AirHelp says it runs 50h before departure. <a href="https://ssr-weu2.wizzair.com/en-gb/help-centre/check-in-and-boarding/check-in/check-in-process" rel="noopener">See Wizz Air’s check-in help</a></td>
+          <td data-label="Online check-in opens">24h before departure with a random seat. 30 days with a paid seat.</td>
+          <td data-label="Online check-in closes">3h before departure</td>
+          <td data-label="Airport check-in fee">About €30–50 at the desk (about €13 if pre-booked). Sources vary.</td>
+          <td class="src" data-label="Sources"><a href="https://ssr-weu2.wizzair.com/en-gb/help-centre/check-in-and-boarding/check-in/check-in-process" rel="noopener">Wizz Air help</a>, <a href="https://www.breakingtravelnews.com/news/article/wizz-air-launches-auto-check-in-service" rel="noopener">Breaking Travel News</a>, <a href="https://europakonsument.at/en/page/tips-check-wizz-air" rel="noopener">Europakonsument</a>, <a href="https://www.airhelp.co.uk/airlines/wizz-air/online-check-in/" rel="noopener">AirHelp</a></td>
+        </tr>
+<!-- rows:end -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div>
+      <p class="kicker">03 — Questions</p>
+      <h2>Fees, deadlines and screenshots.</h2>
+    </div>
+    <div class="faq__list">
+      <details open>
+        <summary>Why does Ryanair charge €55 to check in at the airport?</summary>
+        <p>Ryanair charges €/£55 per passenger, per flight, if you have not checked in online more than 2 hours before departure (€30 on flights from Spain, €40 from Austria) — see <a href="https://www.ryanair.com/content/ryanair/ie/en/useful-info/help-centre/fees.tab-content.html" rel="noopener">Ryanair’s fee table</a>. Ryanair’s position is that a reminder e-mail is sent 24 hours before the flight.</p>
+        <p>In Austria, the Supreme Court held the €55 check-in fee unlawful in a ruling published in June 2026; the consumer group VKI says Austrian customers can reclaim fees (<a href="https://vki.at/system/files/2026-06/2026-06-29_PA_Ryanair.pdf" rel="noopener">VKI press release, PDF</a>; <a href="https://onemileatatime.com/news/court-rules-ryanair-cant-charge-check-in-boarding-passes/" rel="noopener">One Mile at a Time</a>). Whether Ryanair has changed its practice outside Austria is not confirmed.</p>
+      </details>
+      <details>
+        <summary>What happens if I miss online check-in?</summary>
+        <p>It depends on the airline. On the full-service airlines we checked (SWISS, Lufthansa, Austrian, Brussels Airlines, Edelweiss, KLM, Air France, British Airways, SAS and TAP), checking in at the airport is free. <a href="https://www.ryanair.com/content/ryanair/ie/en/useful-info/help-centre/fees.tab-content.html" rel="noopener">Ryanair</a> charges €/£55 per passenger. Wizz Air charges roughly €30–50 at the desk; sources vary (<a href="https://europakonsument.at/en/page/tips-check-wizz-air" rel="noopener">Europakonsument</a>). For easyJet, sources conflict on whether the desk is free (<a href="https://thepointsguy.com/airline/everything-you-need-to-know-about-flying-easyjet" rel="noopener">The Points Guy</a>, <a href="https://www.consumercouncil.org.uk/sites/default/files/2022-04/Airline_Additiona_Charges_2022.pdf" rel="noopener">Consumer Council 2022</a>). We have not checked the fee for Eurowings or Vueling.</p>
+        <p>The desk has its own deadline too: <a href="https://help.ryanair.com/hc/en-me/articles/12888949622417-When-can-I-check-in" rel="noopener">Ryanair’s</a> officially closes 40 minutes before departure, <a href="https://www.flytap.com/en-pt/check-in" rel="noopener">TAP’s</a> 45 minutes (60 for intercontinental flights) at Lisbon and Porto, and an easyJet Switzerland booking we saw on 2026-12-16 showed 50 minutes.</p>
+      </details>
+      <details>
+        <summary>Do screenshots of boarding passes work?</summary>
+        <p>For Ryanair, which has issued digital-only boarding passes since 12 November 2025: its <a href="https://help.ryanair.com/hc/en-ba/articles/39758769113105-Digital-Boarding-Pass" rel="noopener">help centre</a> says screenshots are “acceptable at most airports” — so not at all of them. Morocco is an exception, where a paper pass is issued free of charge (<a href="https://skift.com/2025/03/05/exclusive-ryanair-confirms-exceptions-to-new-100-paperless-boarding-rule/" rel="noopener">Skift</a>). Portugal’s aviation regulator ANAC has pushed back on passengers being refused (<a href="https://www.which.co.uk/news/article/are-print-off-ryanair-boarding-passes-being-scrapped-airaH2e1x3Uo" rel="noopener">Which?</a>).</p>
+        <p>We have not checked screenshot rules for the other airlines on this page.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--tint" id="pilot">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <p class="kicker">Want this done for you?</p>
+        <h2>Checkin Pilot checks you in the second it opens.</h2>
+        <p class="sub">No app, no upsells, free seats only.</p>
+      </div>
+      <a class="btn btn--big" href="/">See Checkin Pilot</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><b>Checkin Pilot</b> · Made in Zurich</p>
+    <p>Not affiliated with any airline. Rules change; check your airline before you fly. Data last checked 2026-12.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="/check-in-times/tool.js" defer></script>
+</body>
+</html>
