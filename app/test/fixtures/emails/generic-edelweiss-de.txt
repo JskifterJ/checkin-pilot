@@ -1,0 +1,16 @@
+Weitergeleitete Nachricht
+Von: Edelweiss <noreply@flyedelweiss.example>
+Betreff: Ihre Buchungsbestätigung
+
+Guten Tag Frau Muster-Fake
+
+Buchungsnummer: TSTW2K
+
+Hinflug
+WK 352   Zürich (ZRH) - Palma de Mallorca (PMI)
+Abflug: 21.05.2027 um 10:40   Ankunft: 21.05.2027 um 12:35
+
+Passagiere
+FRAU ANNA MUSTER-FAKE
+
+Ihre Postadresse: Fakestrasse 1, CH 8001 Zürich

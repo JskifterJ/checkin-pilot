@@ -1,0 +1,41 @@
+Return-Path: <donotreply@info.easyjet.example>
+From: easyJet <donotreply@easyjet.com>
+To: alex.testperson@example.org
+Subject: =?UTF-8?Q?Your_easyJet_booking_TST4QZ7_=E2=80=93_Basel_to_London?=
+Date: Tue, 16 Feb 2027 10:12:00 +0000
+Message-ID: <fixture-1@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for booking with easyJet, Alex!
+
+Your booking reference: TST4QZ7
+
+FLIGHT DETAILS
+
+Outbound
+EZY1418  Basel-Mulhouse-Freiburg (BSL) to London Gatwick (LGW)
+Departs: Sat 12 Jun 2027 07:05
+Arrives: Sat 12 Jun 2027 07:45
+
+Return
+EZY1419  London Gatwick (LGW) to Basel-Mulhouse-Freiburg (BSL)
+Departs: Sun 20 Jun 2027 19:30
+Arrives: Sun 20 Jun 2027 22:10
+
+PASSENGERS
+Mr Alex Testperson
+Ms Sam Example
+
+Total paid: CHF 0.00 (fixture =E2=80=93 not a real booking)
+
+--b1
+Content-Type: text/html; charset=UTF-8
+
+<html><body><p>Thanks for booking with easyJet, Alex!</p><p>Your booking reference: <b>TST4QZ7</b></p></body></html>
+
+--b1--

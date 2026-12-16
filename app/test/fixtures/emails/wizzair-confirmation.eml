@@ -1,0 +1,21 @@
+From: Wizz Air <noreply@wizzair.com>
+To: jordan.sample@example.org
+Subject: Your WIZZ itinerary - confirmation code: FAKE9Z
+Date: Wed, 10 Feb 2027 18:30:00 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<h1>Your booking is confirmed</h1>
+<p>Confirmation code: <strong>FAKE9Z</strong></p>
+<table>
+<tr><td>OUTBOUND FLIGHT</td><td>W6 2276</td></tr>
+<tr><td>Basel-Mulhouse (BSL)</td><td>&rarr;</td><td>Budapest (BUD)</td></tr>
+<tr><td>Departure</td><td>14/03/2027 06:10</td></tr>
+<tr><td>Arrival</td><td>14/03/2027 08:00</td></tr>
+</table>
+<h2>Passengers</h2>
+<p>Mr Jordan Sample</p>
+<p style=3D"font-size:10px">Fixture e-mail =E2=80=93 not a real booking.</p>
+</body></html>

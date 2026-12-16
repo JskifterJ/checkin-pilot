@@ -1,0 +1,4 @@
+Booking reference: TSTX9Y
+LX 2804  Faraway (QQQ) to Zurich (ZRH)
+Departure 2027-07-01 09:15
+Passenger: Mr Pat Nobody
