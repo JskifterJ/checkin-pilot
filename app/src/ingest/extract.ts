@@ -8,6 +8,7 @@ export const CARRIER_ALIASES: Record<string, { iata: string; airline: AirlineCod
   W6: { iata: "W6", airline: "W6" }, WZZ: { iata: "W6", airline: "W6" },
   W4: { iata: "W4", airline: "W6" }, W9: { iata: "W9", airline: "W6" }, // Wizz Air Malta / UK
   FR: { iata: "FR", airline: "FR" }, RYR: { iata: "FR", airline: "FR" }, RK: { iata: "RK", airline: "FR" },
+  VY: { iata: "VY", airline: "VY" }, VLG: { iata: "VY", airline: "VY" },
   LX: { iata: "LX", airline: "LX" }, SWR: { iata: "LX", airline: "LX" },
   LH: { iata: "LH", airline: "LH" }, DLH: { iata: "LH", airline: "LH" },
   WK: { iata: "WK", airline: "WK" }, EDW: { iata: "WK", airline: "WK" },

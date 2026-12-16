@@ -70,6 +70,20 @@ export const AIRLINE_RULES: Record<AirlineCode, AirlineRule> = {
     ],
     checkInUrl: "https://www.ryanair.com/gb/en/check-in",
   },
+  VY: {
+    code: "VY",
+    name: "Vueling",
+    opensBeforeHours: 24,
+    closesBeforeHours: 50 / 60,
+    nativeAutoCheckIn: "none",
+    airportFeeNote: "Not checked (research.md §2.1)",
+    uncertain: ["opens"],
+    notes: [
+      "Opening depends on fare: Basic 24h (15 days with a paid seat), Fly/Fly Grande right after booking, Club 7 days (research.md §2.1).",
+      "24h used because every fare is open by then. Online check-in closes 50 min before departure (official, with exceptions).",
+    ],
+    checkInUrl: "https://www.vueling.com/en/manage-your-booking",
+  },
   LX: {
     code: "LX",
     name: "SWISS",

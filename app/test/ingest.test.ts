@@ -103,9 +103,15 @@ describe("generic fallback", () => {
   });
 
   it("reports unsupported carriers as warnings", async () => {
-    const r = await parseBookingEmail("Booking reference: TSTVY1\nVY 6201 Zurich (ZRH) to Barcelona (BCN)\n01.08.2027 08:00\nMr Ann Example");
+    const r = await parseBookingEmail("Booking reference: TSTKL1\nKL 1958 Zurich (ZRH) to Amsterdam (AMS)\n01.08.2027 08:00\nMr Ann Example");
     expect(r.ok).toBe(false);
-    expect(r.warnings).toContain("Carrier VY is not supported yet");
+    expect(r.warnings).toContain("Carrier KL is not supported yet");
+  });
+
+  it("parses Vueling flights through the generic fallback", async () => {
+    const r = await parseBookingEmail("Booking reference: TSTVY1\nVY 6201 Zurich (ZRH) to Barcelona (BCN)\n01.08.2027 08:00\nMr Ann Example");
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.booking).toMatchObject({ airline: "VY", pnr: "TSTVY1", flights: [{ flightNo: "VY 6201", from: "ZRH", to: "BCN" }] });
   });
 });
 

@@ -1,5 +1,5 @@
 /** IATA airline codes we model explicitly. Extend `AIRLINE_RULES` when adding one. */
-export type AirlineCode = "U2" | "W6" | "FR" | "LX" | "LH" | "WK";
+export type AirlineCode = "U2" | "W6" | "FR" | "VY" | "LX" | "LH" | "WK";
 
 export interface Passenger {
   firstName: string;
