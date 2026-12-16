@@ -36,7 +36,7 @@ Which airline should it learn next? 👇
 
 ## 2. X / Threads (thread)
 
-1/ Missed my easyJet flight [today]: couldn't finish check-in on my phone, desk closed 50 min before departure. New ticket [CHF 141].
+1/ Missed my easyJet flight this week: couldn't finish check-in on my phone, desk closed 50 min before departure.
 
 So I built an agent that checks you in the second check-in opens. Open source. Ran it on my real booking tonight 🧵
 
