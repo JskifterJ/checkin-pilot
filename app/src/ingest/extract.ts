@@ -23,10 +23,20 @@ export interface RawSegment {
   departureLocal: string;
 }
 
-const MONTHS: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, mär: 3, apr: 4, may: 5, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, okt: 10,
-  nov: 11, dec: 12, dez: 12,
-};
+/** Month names and abbreviations in EN/DE/FR/IT/ES, matched by longest prefix (accents removed). */
+const MONTH_PREFIXES: Array<[string, number]> = [
+  ["juil", 7], ["juin", 6], ["janv", 1], ["gen", 1], ["ene", 1], ["jan", 1], ["fev", 2], ["feb", 2],
+  ["mars", 3], ["marz", 3], ["mar", 3], ["avr", 4], ["apr", 4], ["abr", 4], ["mai", 5], ["may", 5], ["mag", 5],
+  ["giu", 6], ["jun", 6], ["lug", 7], ["jul", 7], ["aou", 8], ["ago", 8], ["aug", 8], ["sett", 9], ["sep", 9],
+  ["set", 9], ["oct", 10], ["okt", 10], ["ott", 10], ["nov", 11], ["dic", 12], ["dez", 12], ["dec", 12],
+];
+const stripAccents = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function monthFromName(name: string): number | undefined {
+  const n = stripAccents(name);
+  let best: [string, number] | undefined;
+  for (const entry of MONTH_PREFIXES) if (n.startsWith(entry[0]) && (!best || entry[0].length > best[0].length)) best = entry;
+  return best?.[1];
+}
 const pad = (n: number | string) => String(n).padStart(2, "0");
 
 /** Finds the first departure date + time in a chunk of text. European day-first order is assumed. */
@@ -41,9 +51,9 @@ export function findDateTime(text: string): string | undefined {
     ],
     // Sat 12 Jun 2027 07:05, 12 June 2027, 07:05, 21. Mai 2027 10:40
     [
-      /\b(\d{1,2})\.?\s+([A-Za-zä]{3})[a-zä]*\.?\s+(\d{4})[,\s]+(?:um\s+|at\s+)?(\d{1,2}):(\d{2})\b/,
+      /\b(\d{1,2})\.?\s+(\p{L}{3,9})\.?\s+(\d{4})[,\s]+(?:um\s+|at\s+|à\s+|alle\s+)?(\d{1,2})[:h](\d{2})\b/u,
       (m) => {
-        const month = MONTHS[m[2]!.toLowerCase()];
+        const month = monthFromName(m[2]!);
         return month ? [+m[3]!, month, +m[1]!, m[4]!, m[5]!] : undefined;
       },
     ],
@@ -61,13 +71,46 @@ export function findDateTime(text: string): string | undefined {
   return best?.value;
 }
 
+/** City names (EN/FR/DE/IT, accents removed) -> main airport, for e-mails that print cities, not codes. */
+const CITY_IATA: Record<string, string> = {
+  geneve: "GVA", geneva: "GVA", genf: "GVA", ginevra: "GVA", zurich: "ZRH", zuerich: "ZRH", zurigo: "ZRH",
+  bale: "BSL", basel: "BSL", basilea: "BSL", "bale-mulhouse": "BSL", "basel-mulhouse": "BSL", "bale mulhouse": "BSL",
+  copenhague: "CPH", copenhagen: "CPH", kopenhagen: "CPH", copenaghen: "CPH", kobenhavn: "CPH",
+  "londres gatwick": "LGW", "london gatwick": "LGW", "londres luton": "LTN", "london luton": "LTN",
+  "london stansted": "STN", "londres stansted": "STN", "london heathrow": "LHR", "londres heathrow": "LHR",
+  amsterdam: "AMS", berlin: "BER", "berlin brandenburg": "BER", lisbonne: "LIS", lisbon: "LIS", lissabon: "LIS",
+  porto: "OPO", barcelone: "BCN", barcelona: "BCN", madrid: "MAD", "palma de majorque": "PMI", "palma de mallorca": "PMI",
+  malaga: "AGP", nice: "NCE", nizza: "NCE", lyon: "LYS", marseille: "MRS", bordeaux: "BOD", toulouse: "TLS", nantes: "NTE",
+  "paris charles de gaulle": "CDG", "paris orly": "ORY", bruxelles: "BRU", brussels: "BRU", brussel: "BRU",
+  "rome fiumicino": "FCO", "rom fiumicino": "FCO", "roma fiumicino": "FCO", naples: "NAP", napoli: "NAP", neapel: "NAP",
+  "milan malpensa": "MXP", "mailand malpensa": "MXP", "milano malpensa": "MXP", venise: "VCE", venice: "VCE", venedig: "VCE",
+  edimbourg: "EDI", edinburgh: "EDI", manchester: "MAN", bristol: "BRS", dublin: "DUB", vienne: "VIE", vienna: "VIE", wien: "VIE",
+  prague: "PRG", prag: "PRG", budapest: "BUD", athenes: "ATH", athens: "ATH", athen: "ATH", hambourg: "HAM", hamburg: "HAM",
+  munich: "MUC", munchen: "MUC", muenchen: "MUC", stockholm: "ARN", oslo: "OSL", helsinki: "HEL", marrakech: "RAK",
+};
+function cityToIata(name: string): string | undefined {
+  const n = stripAccents(name).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  return CITY_IATA[n];
+}
+/** "Genève (T1) à Copenhague", "Basel to London Gatwick", "Zürich nach Berlin" on one line. */
+function findCityRoute(text: string): [string, string] | undefined {
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/[|*]/g, " ").trim();
+    const m = /^(.+?)\s+(?:à|a|to|nach|→|->|–|-)\s+(.+)$/u.exec(line);
+    if (!m) continue;
+    const from = cityToIata(m[1]!), to = cityToIata(m[2]!);
+    if (from && to && from !== to) return [from, to];
+  }
+  return undefined;
+}
+
 /** First two distinct airport codes in a chunk: "(BSL) ... (LGW)" or "BSL - LGW". */
 export function findRoute(text: string): [string, string] | undefined {
   const codes: string[] = [];
   for (const m of text.matchAll(/\(([A-Z]{3})\)/g)) if (!codes.includes(m[1]!)) codes.push(m[1]!);
   if (codes.length >= 2) return [codes[0]!, codes[1]!];
   const pair = /\b([A-Z]{3})\s*(?:-|–|→|->|>|to|nach|à)\s*([A-Z]{3})\b/.exec(text);
-  return pair ? [pair[1]!, pair[2]!] : undefined;
+  return pair ? [pair[1]!, pair[2]!] : findCityRoute(text);
 }
 
 const FLIGHT_RE = /\b(EZY|EZS|EJU|WZZ|RYR|SWR|DLH|EDW|[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?(\d{1,4})\b/g;
@@ -86,7 +129,10 @@ export function extractSegments(text: string, opts: { knownCarriersOnly?: boolea
     const nextIdx = candidates.slice(i + 1).find((c) => findRoute(text.slice(c.index!, c.index! + 300)))?.index;
     const end = Math.min(nextIdx ?? text.length, start + 400);
     const window = text.slice(start, end);
-    const route = findRoute(window);
+    // Some e-mails (easyJet FR 2026) print the route line just above the flight number.
+    const prevEnd = i > 0 ? candidates[i - 1]!.index! + candidates[i - 1]![0].length : 0;
+    const before = text.slice(Math.max(prevEnd, m.index! - 200), m.index!);
+    const route = findRoute(window) ?? findCityRoute(before);
     const dt = findDateTime(window);
     if (!route || !dt) continue;
     segments.push({ designator: m[1]!, number: m[2]!, from: route[0], to: route[1], departureLocal: dt });
@@ -119,7 +165,7 @@ export function findPnr(text: string, lengths: [number, number] = [6, 6]): strin
   return undefined;
 }
 
-const TITLES = "MR|MRS|MS|MX|MISS|MSTR|DR|HERR|FRAU|MME|MLLE";
+const TITLES = "MR|MRS|MS|MX|MISS|MSTR|DR|HERR|FRAU|MME|MLLE|M";
 const cap = (s: string) =>
   s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, p: string, c: string) => p + c.toUpperCase());
 
@@ -127,7 +173,7 @@ const cap = (s: string) =>
 export function findPassengers(text: string): Passenger[] {
   const out: Passenger[] = [];
   const titled = new RegExp(
-    `^[ \\t>*•-]*(?:\\d+\\.[ \\t]*)?(?:passengers?(?:\\(s\\))?:[ \\t]*)?(${TITLES})\\.?[ \\t]+([\\p{L}'-]+(?:[ \\t]+[\\p{L}'-]+)+)[ \\t]*\\r?$`,
+    `^[ \\t>*•|-]*(?:\\d+\\.[ \\t]*)?(?:passengers?(?:\\(s\\))?:[ \\t]*)?(${TITLES})\\.?[ \\t]+([\\p{L}'-]+(?:[ \\t]+[\\p{L}'-]+)+)[ \\t|]*\\r?$`,
     "gimu",
   );
   for (const m of text.matchAll(titled)) {

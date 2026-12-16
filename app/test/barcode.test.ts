@@ -60,3 +60,37 @@ describe("png helpers", () => {
 });
 
 afterEach(() => vi.clearAllMocks());
+
+describe("rasterizePdf (vector-barcode PDFs, e.g. easyJet 2026)", () => {
+  const hasTool = ["pdftoppm", "mutool", "gs"].some((c) => {
+    try {
+      require("node:child_process").execFileSync("which", [c], { stdio: "ignore" });
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  it.skipIf(!hasTool)("renders a vector-only PDF page to PNG locally", async () => {
+    const { rasterizePdf } = await import("../src/barcode/decode");
+    // One page with a filled rectangle drawn as a vector path (no embedded image).
+    const content = "0 0 0 rg 20 20 100 40 re f";
+    const objs = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Contents 4 0 R >>",
+      `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    ];
+    let pdf = "%PDF-1.4\n";
+    const offsets: number[] = [];
+    objs.forEach((o, i) => {
+      offsets.push(pdf.length);
+      pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
+    });
+    const xref = pdf.length;
+    pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+    pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    const pages = rasterizePdf(new TextEncoder().encode(pdf), 72);
+    expect(pages.length).toBe(1);
+    expect(Array.from(pages[0]!.slice(1, 4))).toEqual([0x50, 0x4e, 0x47]); // "PNG"
+  });
+});

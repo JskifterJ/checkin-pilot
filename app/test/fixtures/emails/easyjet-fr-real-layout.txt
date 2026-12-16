@@ -1,0 +1,24 @@
+From: confirmation@easyJet.com <donotreply@easyjet.com>
+Subject: easyJet référence de réservation: KTSTFR1
+Content-Type: text/plain; charset=utf-8
+
+ Bonjour, ALEX MARIE; voici les détails de votre réservation (KTSTFR1)
+
+| |
+| *Informations détaillées sur les passagers et les vols 1 de 1* |
+
+| |
+| Genève (T1) à Copenhague |
+
+| |
+| EZS1539 | | ------------------------------ |
+
+| |
+| Départ : | jeu. 17 déc. 2026 17:15 |
+| Arrivée : | jeu. 17 déc. 2026 19:25 |
+| Le comptoir dépose bagages ouvre : | jeu. 17 déc. 2026 15:15 |
+
+| L’enregistrement ferme 50 minutes avant l’heure de départ prévue |
+
+| M ALEX MARIE TESTPERSON |
+| Siège: | Auto attribué |

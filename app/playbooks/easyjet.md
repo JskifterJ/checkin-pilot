@@ -3,8 +3,8 @@ airline: easyJet
 codes: U2, DS (easyJet Switzerland), EC (easyJet Europe); printed as EZY, EZS, EJU
 check_in_opens: 30 days before departure
 check_in_closes: 2 hours before departure
-last_verified: never
-status: unverified, written from public help pages
+last_verified: 2026-12-16 (booking lookup + boarding pass, easyjet.com/fr, one real booking; the check-in step itself not yet seen live)
+status: partly verified
 ---
 # easyJet check-in playbook
 
@@ -12,7 +12,7 @@ Online check-in opens **30 days** before departure and closes **2 hours**
 before (easyJet help centre, cited in docs/research.md §2.1). easyJet has no
 auto check-in of its own.
 
-> **Last verified: never.** The flow below comes from public information and
+> **Partly verified on 2026-12-16** (see "Verified live" below). Otherwise: The flow below comes from public information and
 > has not been tested on a live booking. Steps marked *(unverified)* may differ
 > on the live site. Trust the page over this file and follow the ground rules
 > in `generic.md`: free only, never touch a captcha, stop on document forms.
@@ -25,6 +25,30 @@ auto check-in of its own.
   plus details of the lead passenger to open a booking *(unverified)*.
 - Only this job's flight. If the return flight is also open, it is a separate
   job: check it in afterwards and record it under its own job id.
+
+## Verified live (2026-12-16, easyjet.com/fr, booking already checked in)
+
+- **No account or password needed.** Opening
+  `https://www.easyjet.com/<lang>/secure/MyEasyJet.mvc/ViewBooking?bookingReference=<PNR>`
+  shows a "Trouver la réservation ou Se connecter" box. Its first tab,
+  **Trouver la réservation** (Find booking), takes **surname + booking
+  reference** and a checkbox confirming you may manage the booking. Never use
+  the "Se connecter" (sign in) tab: that needs the user's password.
+- A cookie banner appears first: choose **Tout rejeter** / *Reject all*.
+- No captcha appeared.
+- The booking page shows each flight with a status (**Enregistré** = checked
+  in) and two buttons: **Imprimer la ou les carte(s) d'embarquement** (print)
+  and **Télécharger les cartes d'embarquement/Ajouter à Wallet** (download /
+  add to Wallet: easyJet has its own Wallet pass).
+- **Print** opens a dialog to pick flights and passengers; its **Imprimer**
+  link opens the PDF in a new tab from a signed URL that **expires after 15
+  seconds**. Fetch it right away. Chrome's PDF viewer can't be screenshotted
+  by a browser agent; save the file instead.
+- The PDF draws the **PDF417 as vector graphics** (the only embedded image
+  barcode is not BCBP). `checkin-pilot done` renders the pages locally
+  (pdftoppm/mutool/gs) and finds it.
+- Booking reference was 7 characters (e.g. `KDXXXXX`); flight printed as
+  `EZS1539` (easyJet Switzerland, IATA `DS`).
 
 ## Steps
 

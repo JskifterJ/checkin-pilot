@@ -141,3 +141,28 @@ describe("extraction helpers", () => {
     expect(extractSegments("Call us at LX 1234 or visit CH 8001")).toEqual([]);
   });
 });
+
+describe("easyJet, French e-mail with the real 2026 layout (synthetic data)", () => {
+  it("reads city names, the EZS designator, French dates and the 'M' title", async () => {
+    const r = await parseBookingEmail(fixture("easyjet-fr-real-layout.txt"));
+    expect(r.parser).toBe("easyjet");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.booking.pnr).toBe("KTSTFR1");
+    expect(r.booking.lastName).toBe("Testperson");
+    expect(r.booking.passengers).toEqual([{ title: "M", firstName: "Alex Marie", lastName: "Testperson" }]);
+    expect(r.booking.flights).toEqual([
+      { flightNo: "DS 1539", from: "GVA", to: "CPH", departureLocal: "2026-12-17T17:15", departureTz: "Europe/Zurich" },
+    ]);
+  });
+
+  it("parses French, German and Italian month abbreviations", () => {
+    expect(findDateTime("jeu. 17 déc. 2026 17:15")).toBe("2026-12-17T17:15");
+    expect(findDateTime("3 févr. 2027 06:40")).toBe("2027-02-03T06:40");
+    expect(findDateTime("12 juil. 2027 09:05")).toBe("2027-07-12T09:05");
+    expect(findDateTime("12 juin 2027 09:05")).toBe("2027-06-12T09:05");
+    expect(findDateTime("1 août 2027 22:10")).toBe("2027-08-01T22:10");
+    expect(findDateTime("4 März 2027 10:00")).toBe("2027-03-04T10:00");
+    expect(findDateTime("9 giu 2027 11:30")).toBe("2027-06-09T11:30");
+  });
+});

@@ -1,4 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createRequire } from "node:module";
 import { decodeBcbp } from "../wallet/bcbp";
 import { encodeGrayPng, toGray } from "./png";
@@ -122,11 +125,56 @@ export async function scanBoardingPass(input: { path?: string; bytes?: Uint8Arra
     if (!valid) ignored.push(c);
     else if (!bcbp.includes(c.text)) (bcbp.push(c.text), formats.push(c.format));
   }
+  if (bcbp.length === 0 && pdf) {
+    // easyJet (2026) draws the PDF417 as vector graphics, so no embedded image holds it.
+    // Render the pages locally and scan those.
+    for (const page of rasterizePdf(bytes)) {
+      for (const c of await decodeImage(page)) {
+        if (!looksLikeBcbp(c.text) || bcbp.includes(c.text)) continue;
+        try {
+          decodeBcbp(c.text);
+          bcbp.push(c.text);
+          formats.push(c.format);
+        } catch {
+          /* not a BCBP */
+        }
+      }
+    }
+  }
   if (bcbp.length === 0) {
     const hint = pdf
-      ? "No boarding-pass barcode found in the PDF's images. Some airlines draw the barcode as vector graphics: take a screenshot of the barcode (PNG) and pass that instead, or pass the BCBP text."
+      ? "No boarding-pass barcode found in the PDF (images and rendered pages; rendering needs pdftoppm, mutool or gs installed). Take a screenshot of the barcode (PNG) and pass that instead, or pass the BCBP text."
       : "No boarding-pass barcode found in the image. Use a sharper, uncropped screenshot of the barcode, or pass the BCBP text.";
     throw new Error(ignored.length ? `${hint} (Found ${ignored.length} other barcode(s) that are not IATA BCBP.)` : hint);
   }
   return { bcbp, source: pdf ? "pdf" : "image", formats, ignored };
+}
+
+/**
+ * Renders PDF pages to PNG with a locally installed tool (pdftoppm, mutool or
+ * Ghostscript), entirely offline. Returns [] when none is installed.
+ */
+export function rasterizePdf(bytes: Uint8Array, dpi = 200): Uint8Array[] {
+  const dir = mkdtempSync(join(tmpdir(), "checkin-pilot-pdf-"));
+  try {
+    const pdfPath = join(dir, "in.pdf");
+    writeFileSync(pdfPath, bytes, { mode: 0o600 });
+    const attempts: Array<[string, string[]]> = [
+      ["pdftoppm", ["-r", String(dpi), "-png", pdfPath, join(dir, "page")]],
+      ["mutool", ["draw", "-r", String(dpi), "-o", join(dir, "page-%d.png"), pdfPath]],
+      ["gs", ["-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=png16m", `-r${dpi}`, `-sOutputFile=${join(dir, "page-%d.png")}`, pdfPath]],
+    ];
+    for (const [cmd, args] of attempts) {
+      try {
+        execFileSync(cmd, args, { stdio: "ignore", timeout: 30_000 });
+      } catch {
+        continue;
+      }
+      const pages = readdirSync(dir).filter((f) => f.startsWith("page") && f.endsWith(".png")).sort();
+      if (pages.length) return pages.map((f) => readFileSync(join(dir, f)));
+    }
+    return [];
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }

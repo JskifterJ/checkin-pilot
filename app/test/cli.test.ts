@@ -32,7 +32,7 @@ describe("checkin-pilot CLI", () => {
 
     const pb = await cli(["playbook", "U2"], openEnv);
     expect(pb.stdout).toMatch(/^---\nairline: easyJet/);
-    expect(pb.stdout).toContain("last_verified: never");
+    expect(pb.stdout).toMatch(/last_verified: /);
 
     const png = join(home, "pass.png");
     writeFileSync(png, await barcodePng(SAMPLE_BCBP));
