@@ -1,6 +1,6 @@
 # Founder post: drafts (not posted)
 
-Replace `[LINK]` with the landing page URL before posting. Post from your personal account. Pin it on X.
+Replace `https://checkin-pilot.vercel.app` with the landing page URL before posting. Post from your personal account. Pin it on X.
 
 ---
 
@@ -20,9 +20,9 @@ So I'm building the fix: Checkin Pilot.
 
 No app. No upsells. No points program. It just makes sure you never stand at a closed desk again.
 
-We launch early 2027. The first 100 founding members get it for CHF 29 a year, refundable until launch.
+We launch early 2027. The first 100 founding members get their first year for CHF 19, one-time, no subscription. Fully refundable until launch.
 
-[LINK]
+https://checkin-pilot.vercel.app
 
 If you've ever sprinted through an airport because of check-in, tell me which airline below 👇 That's the order we'll support them in.
 
@@ -38,7 +38,7 @@ In 2026.
 
 So I'm building Checkin Pilot: it checks you in the second check-in opens and puts the boarding pass in your Apple Wallet. No app, no upsells.
 
-Founding spots → [LINK]
+Founding spots → https://checkin-pilot.vercel.app
 
 ---
 
@@ -49,6 +49,8 @@ Which airlines first? Tell me yours. Most-requested gets built first.
 ---
 
 ## Notes before posting
+
+- **Which airline was it?** If it was SWISS or Lufthansa within Schengen, they already check you in automatically for free, so "airlines don't do this" would get picked apart in the comments. Then frame it as: "I didn't know auto check-in existed for my airline, and nobody told me; most low-cost airlines don't offer it at all and charge up to €55 at the desk." If it was a low-cost airline (easyJet, Wizz, Vueling, Ryanair), the post works as is.
 
 - Keep the details exactly as they happened (time, airline, airport). Specifics make it credible, and the post has to be true.
 - Wording to avoid: "bypass". We don't get around airline rules; we check you in early so the cutoff never matters. Saying "bypass" invites airline legal attention and platform flags.

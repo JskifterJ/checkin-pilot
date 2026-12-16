@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F3EFE6"/>
+  <!-- brand -->
+  <rect x="72" y="64" width="44" height="44" rx="11" fill="#111A2E"/>
+  <path d="M84.5 86.5l6.4 6.4L104 79" fill="none" stroke="#F3EFE6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="95" font-family="Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="700" fill="#111A2E">Checkin Pilot</text>
+  <!-- headline -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#111A2E" letter-spacing="-2">
+    <tspan x="72" y="268">You’re checked in</tspan>
+    <tspan x="72" y="366" fill="#C8401A" font-style="italic">the second it opens.</tspan>
+  </text>
+  <text font-family="Helvetica Neue, Arial, sans-serif" font-size="29" fill="#2C3650">
+    <tspan x="72" y="440">Automatic flight check-in. Boarding pass</tspan>
+    <tspan x="72" y="480">straight to your Wallet. No app.</tspan>
+  </text>
+  <rect x="72" y="524" width="480" height="46" rx="23" fill="#111A2E"/>
+  <text x="96" y="554" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="18" letter-spacing="1.5" fill="#F3EFE6">EARLY ACCESS · LAUNCHING EARLY 2027</text>
+  <!-- pass -->
+  <g transform="translate(812 82) rotate(3 160 233)">
+    <rect width="320" height="466" rx="26" fill="#111A2E"/>
+    <text x="28" y="50" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="2" fill="#F3EFE6" font-weight="700">CHECKIN PILOT</text>
+    <text x="28" y="128" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="54" fill="#F3EFE6">ZRH</text>
+    <text x="292" y="128" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="54" fill="#F3EFE6">LIS</text>
+    <line x1="146" y1="109" x2="176" y2="109" stroke="#FF9B78" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <text font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="1.5" fill="#AEB6C8">
+      <tspan x="28" y="184">PASSENGER</tspan><tspan x="222" y="184">SEAT</tspan>
+      <tspan x="28" y="250">FLIGHT</tspan><tspan x="222" y="250">BOARDING</tspan>
+    </text>
+    <text font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#F3EFE6">
+      <tspan x="28" y="212">A. TRAVELLER</tspan><tspan x="222" y="212" fill="#FF9B78">4A</tspan>
+      <tspan x="28" y="278">XX 1027</tspan><tspan x="222" y="278">06:15</tspan>
+    </text>
+    <line x1="22" y1="318" x2="298" y2="318" stroke="#F3EFE6" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 6"/>
+    <circle cx="0" cy="318" r="13" fill="#F3EFE6"/><circle cx="320" cy="318" r="13" fill="#F3EFE6"/>
+    <rect x="28" y="346" width="264" height="70" rx="6" fill="#fff"/>
+    <g fill="#111">
+      <rect x="40" y="356" width="3" height="50"/><rect x="47" y="356" width="1.5" height="50"/><rect x="52" y="356" width="4" height="50"/><rect x="60" y="356" width="2" height="50"/><rect x="66" y="356" width="1.5" height="50"/><rect x="71" y="356" width="5" height="50"/><rect x="80" y="356" width="2" height="50"/><rect x="85" y="356" width="3" height="50"/><rect x="93" y="356" width="1.5" height="50"/><rect x="98" y="356" width="4" height="50"/><rect x="106" y="356" width="2" height="50"/><rect x="112" y="356" width="5" height="50"/><rect x="121" y="356" width="1.5" height="50"/><rect x="126" y="356" width="3" height="50"/><rect x="133" y="356" width="2" height="50"/><rect x="139" y="356" width="4" height="50"/><rect x="147" y="356" width="1.5" height="50"/><rect x="152" y="356" width="5" height="50"/><rect x="161" y="356" width="2" height="50"/><rect x="167" y="356" width="3" height="50"/><rect x="174" y="356" width="1.5" height="50"/><rect x="179" y="356" width="4" height="50"/><rect x="187" y="356" width="2" height="50"/><rect x="193" y="356" width="5" height="50"/><rect x="202" y="356" width="1.5" height="50"/><rect x="207" y="356" width="3" height="50"/><rect x="214" y="356" width="2" height="50"/><rect x="220" y="356" width="4" height="50"/><rect x="228" y="356" width="1.5" height="50"/><rect x="233" y="356" width="5" height="50"/><rect x="242" y="356" width="2" height="50"/><rect x="248" y="356" width="3" height="50"/><rect x="255" y="356" width="1.5" height="50"/><rect x="260" y="356" width="4" height="50"/><rect x="268" y="356" width="2" height="50"/><rect x="274" y="356" width="5" height="50"/>
+    </g>
+    <text x="160" y="442" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" letter-spacing="2" fill="#AEB6C8">SAMPLE</text>
+  </g>
+</svg>

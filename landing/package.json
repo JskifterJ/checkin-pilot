@@ -1,0 +1,11 @@
+{
+  "name": "checkin-pilot-landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Presale landing page for Checkin Pilot (static site + one Vercel function)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}
